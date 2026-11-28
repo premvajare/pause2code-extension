@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selectex Icon Generator</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0F1117;
+      color: #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      gap: 24px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0;
+      color: #E2E8F0;
+    }
+
+    p {
+      color: #94A3B8;
+      text-align: center;
+      max-width: 480px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .preview-row {
+      display: flex;
+      gap: 32px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .preview-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-item span {
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    canvas {
+      border-radius: 4px;
+      border: 1px solid #2D3748;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #06B6D4, #3B82F6);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #1A1D27;
+      color: #E2E8F0;
+      border: 1px solid #2D3748;
+    }
+
+    .instructions {
+      background: #1A1D27;
+      border: 1px solid #2D3748;
+      border-radius: 12px;
+      padding: 20px 24px;
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .instructions h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 12px 0;
+    }
+
+    .instructions ol {
+      margin: 0;
+      padding-left: 20px;
+      color: #E2E8F0;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Selectex Icon Generator</h1>
+  <p>This page renders the Selectex icons using HTML Canvas and lets you download each PNG file for use in the extension.</p>
+
+  <div class="preview-row" id="preview-row"></div>
+
+  <div class="btn-row">
+    <button class="btn-primary" onclick="downloadAll()">Download All Icons</button>
+    <button class="btn-secondary" onclick="renderAll()">Re-render</button>
+  </div>
+
+  <div class="instructions">
+    <h2>Instructions</h2>
+    <ol>
+      <li>Click "Download All Icons" above.</li>
+      <li>Your browser will download: icon16.png, icon48.png, icon128.png.</li>
+      <li>Move each file to the <code>assets/icons/</code> folder of the extension.</li>
+      <li>Reload the extension in chrome://extensions.</li>
+    </ol>
+  </div>
+
+  <script>
+    var SIZES = [16, 48, 128];
+    var canvases = {};
+
+    function drawIcon(size) {
+      var canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      var ctx = canvas.getContext('2d');
+
+      var radius = size * 0.19;
+
+      // Background rounded rect
+      ctx.beginPath();
+      ctx.moveTo(radius, 0);
+      ctx.lineTo(size - radius, 0);
+      ctx.quadraticCurveTo(size, 0, size, radius);
+      ctx.lineTo(size, size - radius);
+      ctx.quadraticCurveTo(size, size, size - radius, size);
+      ctx.lineTo(radius, size);
+      ctx.quadraticCurveTo(0, size, 0, size - radius);
+      ctx.lineTo(0, radius);
+      ctx.quadraticCurveTo(0, 0, radius, 0);
+      ctx.closePath();
+      ctx.fillStyle = '#1A1D27';
+      ctx.fill();
+
+      // Subtle border
+      ctx.strokeStyle = '#2D3748';
+      ctx.lineWidth = size * 0.015;
+      ctx.stroke();
+
+      // Draw stylized S using stroke path
+      var grad = ctx.createLinearGradient(size * 0.2, size * 0.15, size * 0.8, size * 0.85);
+      grad.addColorStop(0, '#06B6D4');
+      grad.addColorStop(1, '#3B82F6');
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = size * 0.09;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      var cx = size / 2;
+      var w = size * 0.32;
+      var t = size * 0.19;
+      var b = size * 0.84;
+      var mid = size * 0.5;
+
+      // Upper arc of S (top-right to mid-left)
+      ctx.beginPath();
+      ctx.moveTo(cx + w, t);
+      ctx.bezierCurveTo(cx + w, t, cx - w * 0.5, t, cx - w * 0.5, mid * 0.82);
+      ctx.bezierCurveTo(cx - w * 0.5, mid, cx + w * 0.1, mid, cx, mid);
+      ctx.stroke();
+
+      // Lower arc of S (mid-right to bottom-left)
+      ctx.beginPath();
+      ctx.moveTo(cx, mid);
+      ctx.bezierCurveTo(cx - w * 0.1, mid, cx + w * 0.5, mid, cx + w * 0.5, mid + (b - mid) * 0.42);
+      ctx.bezierCurveTo(cx + w * 0.5, b, cx - w, b, cx - w, b);
+      ctx.stroke();
+
+      return canvas;
+    }
+
+    function renderAll() {
+      var row = document.getElementById('preview-row');
+      row.innerHTML = '';
+      canvases = {};
+
+      SIZES.forEach(function(size) {
+        var canvas = drawIcon(size);
+        canvases[size] = canvas;
+
+        var item = document.createElement('div');
+        item.className = 'preview-item';
+
+        var label = document.createElement('span');
+        label.textContent = size + 'x' + size;
+
+        var btn = document.createElement('button');
+        btn.className = 'btn-secondary';
+        btn.textContent = 'Download ' + size + 'px';
+        btn.style.fontSize = '12px';
+        btn.style.padding = '6px 14px';
+        btn.setAttribute('data-size', size);
+        btn.onclick = function() { downloadOne(parseInt(this.getAttribute('data-size'))); };
+
+        item.appendChild(canvas);
+        item.appendChild(label);
+        item.appendChild(btn);
+        row.appendChild(item);
+      });
+    }
+
+    function downloadOne(size) {
+      var canvas = canvases[size];
+      if (!canvas) { return; }
+      var link = document.createElement('a');
+      link.download = 'icon' + size + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function downloadAll() {
+      SIZES.forEach(function(size, index) {
+        setTimeout(function() { downloadOne(size); }, index * 300);
+      });
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

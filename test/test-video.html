@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Selectex Extension Test Page</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      color: #06b6d4;
+      margin-bottom: 8px;
+    }
+    p {
+      color: #94a3b8;
+      max-width: 650px;
+      text-align: center;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .video-card {
+      background: #1a1d27;
+      border: 1px solid #2d3748;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    video {
+      width: 720px;
+      height: 405px;
+      background: #000;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+    }
+    button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    .instructions {
+      margin-top: 24px;
+      background: #1e293b;
+      border-left: 4px solid #06b6d4;
+      padding: 16px 20px;
+      border-radius: 6px;
+      max-width: 680px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .instructions ol {
+      margin: 8px 0 0 20px;
+      padding: 0;
+    }
+    .instructions li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Selectex Video OCR Test Bench</h1>
+  <p>This test page generates a live HTML5 video stream containing programming code, numbers, and plain text to test text extraction directly.</p>
+
+  <div class="video-card">
+    <video id="testVideo" controls autoplay playsinline></video>
+    <div class="controls">
+      <button id="btnToggle">Pause Video</button>
+      <button id="btnNextFrame">Switch Content Slide</button>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <strong>How to Test Selectex:</strong>
+    <ol>
+      <li>Click <strong>Pause Video</strong> (or hover over the top-left of the video).</li>
+      <li>Notice the floating blue <strong>Extract Text</strong> button at the top-left of the video (or press <strong>Alt + S</strong>).</li>
+      <li>Click the button, then drag a box around any text in the video frame.</li>
+      <li>The OCR panel appears with the extracted text, editable and ready to copy!</li>
+    </ol>
+  </div>
+
+  <script>
+    const canvas = document.createElement('canvas');
+    canvas.width = 1280;
+    canvas.height = 720;
+    const ctx = canvas.getContext('2d');
+
+    const slides = [
+      {
+        title: "SELECTEX UNIVERSAL OCR DEMO",
+        badge: "JAVASCRIPT SNIPPET",
+        lines: [
+          "async function extractTextFromVideo(frame) {",
+          "    const preprocessed = await applyFilters(frame);",
+          "    const result = await ocrEngine.recognize(preprocessed);",
+          "    return result.text;",
+          "}",
+          "const status = 'EXTRACTION SUCCESSFUL';",
+          "console.log(status);"
+        ]
+      },
+      {
+        title: "SYSTEM INVOICE & ORDER DATA",
+        badge: "NUMERICAL DATA",
+        lines: [
+          "ORDER REFERENCE : #SEL-984210",
+          "CUSTOMER ID     : CUST-44029",
+          "AMOUNT DUE      : $1,429.50 USD",
+          "STATUS          : VERIFIED AND APPROVED",
+          "TIMESTAMP       : 2026-11-19 10:30:00 UTC",
+          "AUTHORIZED BY   : ADMIN SYSTEM"
+        ]
+      }
+    ];
+
+    let currentSlide = 0;
+    let frameCount = 0;
+
+    function render() {
+      frameCount++;
+      const slide = slides[currentSlide];
+
+      // Background
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Gradient header
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
+      grad.addColorStop(0, '#06b6d4');
+      grad.addColorStop(1, '#3b82f6');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, 100);
+
+      // Header text
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 38px monospace';
+      ctx.fillText(slide.title, 50, 65);
+
+      // Badge
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText(slide.badge, 50, 160);
+
+      // Card
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(50, 190, 1180, 460, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      // Code / text content
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '32px "Courier New", Courier, monospace';
+      let y = 260;
+      for (const line of slide.lines) {
+        ctx.fillText(line, 90, y);
+        y += 54;
+      }
+
+      // Small animated indicator
+      ctx.fillStyle = (frameCount % 60 < 30) ? '#22c55e' : '#15803d';
+      ctx.beginPath();
+      ctx.arc(canvas.width - 80, 50, 14, 0, Math.PI * 2);
+      ctx.fill();
+
+      requestAnimationFrame(render);
+    }
+
+    render();
+
+    const video = document.getElementById('testVideo');
+    const stream = canvas.captureStream(30);
+    video.srcObject = stream;
+    video.play();
+
+    const btnToggle = document.getElementById('btnToggle');
+    btnToggle.addEventListener('click', () => {
+      if (video.paused) {
+        video.play();
+        btnToggle.textContent = 'Pause Video';
+      } else {
+        video.pause();
+        btnToggle.textContent = 'Play Video';
+      }
+    });
+
+    const btnNext = document.getElementById('btnNextFrame');
+    btnNext.addEventListener('click', () => {
+      currentSlide = (currentSlide + 1) % slides.length;
+    });
+  </script>
+</body>
+</html>

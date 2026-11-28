@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selectex - Extraction History</title>
+  <link rel="stylesheet" href="history.css" />
+</head>
+<body data-theme="dark">
+
+  <div class="page-wrapper">
+    <header class="page-header">
+      <div class="header-left">
+        <div class="logo-area">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="7" fill="url(#logoGradH)" />
+            <text x="14" y="20" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="white">S</text>
+            <defs>
+              <linearGradient id="logoGradH" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#06B6D4" />
+                <stop offset="100%" stop-color="#3B82F6" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="brand-name">SELECTEX</span>
+        </div>
+        <h1 class="page-title">Extraction History</h1>
+      </div>
+      <div class="header-actions">
+        <button class="btn-danger-outline" id="clearAllBtn">Clear All</button>
+        <a href="../popup/popup.html" class="back-link">Back</a>
+      </div>
+    </header>
+
+    <div class="search-bar-wrapper">
+      <div class="search-input-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10 10L13.5 13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search by text or URL..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="search-clear" id="searchClearBtn" aria-label="Clear search" hidden>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M1 1L11 11M11 1L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="history-count" id="historyCount"></div>
+
+    <main class="history-list" id="historyList">
+      <!-- Cards rendered by JS -->
+    </main>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <div class="empty-icon">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="10" width="36" height="28" rx="4" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M6 18H42" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M14 26H24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M14 31H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="empty-title">No extraction history yet</p>
+      <p class="empty-desc">Extracted text from videos will appear here. Pause a video and use the extraction button or Alt+S to get started.</p>
+    </div>
+
+    <div class="load-more-wrap" id="loadMoreWrap" hidden>
+      <button class="btn-load-more" id="loadMoreBtn">Load More</button>
+    </div>
+  </div>
+
+  <script src="history.js"></script>
+</body>
+</html>

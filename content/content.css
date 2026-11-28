@@ -1,0 +1,321 @@
+/* content.css */
+/* All Selectex UI elements are prefixed with .selectex- to avoid collisions. */
+
+/* ------------------------------------------------------------------ */
+/* CSS custom properties                                               */
+/* ------------------------------------------------------------------ */
+
+:root {
+    --selectex-accent: #3b82f6;
+    --selectex-accent-dark: #1d4ed8;
+    --selectex-accent-cyan: #06b6d4;
+    --selectex-bg: #0f1117;
+    --selectex-card: #1a1d27;
+    --selectex-border: #2d3748;
+    --selectex-text: #e2e8f0;
+    --selectex-muted: #94a3b8;
+    --selectex-error: #ef4444;
+    --selectex-success: #10b981;
+    --selectex-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    --selectex-radius: 12px;
+    --selectex-radius-sm: 8px;
+    --selectex-transition: 0.15s ease;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        --selectex-bg: #f8fafc;
+        --selectex-card: #ffffff;
+        --selectex-border: #e2e8f0;
+        --selectex-text: #1e293b;
+        --selectex-muted: #64748b;
+        --selectex-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Extract button                                                       */
+/* ------------------------------------------------------------------ */
+
+.selectex-btn {
+    position: absolute;
+    z-index: 999999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    background: linear-gradient(135deg, var(--selectex-accent), var(--selectex-accent-cyan));
+    color: #ffffff;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.5);
+    transition:
+        opacity var(--selectex-transition),
+        transform var(--selectex-transition),
+        box-shadow var(--selectex-transition);
+    pointer-events: auto;
+}
+
+.selectex-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.7);
+}
+
+.selectex-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.4);
+}
+
+/* ------------------------------------------------------------------ */
+/* Overlay                                                              */
+/* ------------------------------------------------------------------ */
+
+.selectex-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000000;
+    cursor: crosshair;
+    background: rgba(0, 0, 0, 0.3);
+    user-select: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Selection rectangle                                                  */
+/* ------------------------------------------------------------------ */
+
+.selectex-selection {
+    position: absolute;
+    border: 2px dashed var(--selectex-accent);
+    background: rgba(59, 130, 246, 0.15);
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------------ */
+/* Extraction panel                                                     */
+/* ------------------------------------------------------------------ */
+
+.selectex-panel {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 360px;
+    max-height: 80vh;
+    z-index: 1000001;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--selectex-card);
+    border: 1px solid var(--selectex-border);
+    border-radius: var(--selectex-radius);
+    box-shadow: var(--selectex-shadow);
+    padding: 16px;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: var(--selectex-text);
+    overflow: hidden;
+}
+
+/* Panel header */
+.selectex-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.selectex-panel-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--selectex-text);
+    letter-spacing: 0.01em;
+}
+
+.selectex-panel-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--selectex-border);
+    border-radius: 6px;
+    color: var(--selectex-muted);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--selectex-transition), color var(--selectex-transition);
+}
+
+.selectex-panel-close:hover {
+    background: var(--selectex-border);
+    color: var(--selectex-text);
+}
+
+/* Textarea */
+.selectex-panel-textarea {
+    width: 100%;
+    min-height: 150px;
+    max-height: 320px;
+    padding: 10px 12px;
+    background: var(--selectex-bg);
+    border: 1px solid var(--selectex-border);
+    border-radius: var(--selectex-radius-sm);
+    color: var(--selectex-text);
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color var(--selectex-transition);
+}
+
+.selectex-panel-textarea:focus {
+    border-color: var(--selectex-accent);
+}
+
+/* Panel error */
+.selectex-panel-error {
+    padding: 10px 12px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: var(--selectex-radius-sm);
+    color: var(--selectex-error);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Panel action buttons row */
+.selectex-panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.selectex-action-btn {
+    flex: 1 1 auto;
+    min-width: 70px;
+    padding: 7px 12px;
+    background: transparent;
+    border: 1px solid var(--selectex-border);
+    border-radius: var(--selectex-radius-sm);
+    color: var(--selectex-text);
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background var(--selectex-transition),
+        border-color var(--selectex-transition),
+        color var(--selectex-transition);
+    white-space: nowrap;
+}
+
+.selectex-action-btn:hover {
+    background: var(--selectex-accent);
+    border-color: var(--selectex-accent);
+    color: #ffffff;
+}
+
+.selectex-action-btn:active {
+    background: var(--selectex-accent-dark);
+    border-color: var(--selectex-accent-dark);
+}
+
+/* ------------------------------------------------------------------ */
+/* Loading spinner                                                      */
+/* ------------------------------------------------------------------ */
+
+.selectex-progress {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 0;
+    color: var(--selectex-muted);
+    font-size: 13px;
+}
+
+.selectex-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--selectex-border);
+    border-top-color: var(--selectex-accent);
+    border-radius: 50%;
+    animation: selectex-spin 0.8s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes selectex-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Toast notification                                                   */
+/* ------------------------------------------------------------------ */
+
+.selectex-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000002;
+    max-width: 320px;
+    padding: 10px 16px;
+    background: var(--selectex-card);
+    border: 1px solid var(--selectex-border);
+    border-radius: var(--selectex-radius-sm);
+    box-shadow: var(--selectex-shadow);
+    color: var(--selectex-text);
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(calc(100% + 24px));
+    transition:
+        opacity 0.2s ease,
+        transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.selectex-toast--visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive adjustments                                               */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 480px) {
+    .selectex-panel {
+        right: 8px;
+        left: 8px;
+        width: auto;
+        max-height: 70vh;
+    }
+
+    .selectex-toast {
+        right: 8px;
+        left: 8px;
+        max-width: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .selectex-btn {
+        font-size: 11px;
+        padding: 5px 10px;
+    }
+}
